@@ -34,6 +34,9 @@ pub struct MovingObjectBundle {
     pub collider: Collider,
     pub scene_root: SceneRoot,
     pub transform: Transform,
+    pub global_transform: GlobalTransform,
+    pub inherited_visibility: InheritedVisibility,
+    pub visibility: Visibility,
 }
 
 pub struct MovementPlugin;
@@ -52,6 +55,10 @@ impl Plugin for MovementPlugin {
 fn update_velocity(mut query: Query<(&Acceleration, &mut Velocity)>, time: Res<Time>) {
     for (acceleration, mut velocity) in query.iter_mut() {
         velocity.value += acceleration.value * time.delta_secs();
+        
+        // Apply drag/damping
+        let drag_factor = 0.98; // Adjust for driftiness (closer to 1.0 = more drift)
+        velocity.value *= drag_factor;
     }
 }
 

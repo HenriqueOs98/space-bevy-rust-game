@@ -4,6 +4,9 @@
   pub struct SceneAssets {
       pub asteroid: Handle<Scene>,
       pub spaceship: Handle<Scene>,
+    pub spaceship_speedster: Handle<Scene>,
+    pub spaceship_defensive: Handle<Scene>,
+    pub spaceship_enemy: Handle<Scene>,
       pub missiles: Handle<Scene>,
   }
 
@@ -27,6 +30,9 @@
 
   GltfAssetLabel::Scene(0).from_asset("Spaceship.glb")
           ),
+        spaceship_speedster: asset_server.load(GltfAssetLabel::Scene(0).from_asset("spaceship-speedster.glb")),
+        spaceship_defensive: asset_server.load(GltfAssetLabel::Scene(0).from_asset("spaceship-defensive.glb")),
+        spaceship_enemy: asset_server.load(GltfAssetLabel::Scene(0).from_asset("spaceship-enemie.glb")),
           missiles: asset_server.load(
 
   GltfAssetLabel::Scene(0).from_asset("Missiles.glb")

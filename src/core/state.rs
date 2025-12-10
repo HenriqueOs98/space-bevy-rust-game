@@ -3,9 +3,14 @@ use bevy::prelude::*;
 #[derive(Debug, Clone, Copy, Default, Eq, PartialEq, Hash, States)]
 pub enum GameState {
     #[default]
+    MainMenu,
     InGame,
     Paused,
+    LevelUp, // Pause for upgrade selection
     GameOver,
+    Shop,
+    Settings,
+    ShipSelection,
 }
 
 pub struct StatePlugin;
@@ -13,13 +18,7 @@ pub struct StatePlugin;
 impl Plugin for StatePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<GameState>()
-            .add_systems(
-                Update,
-                (
-                    game_state_input_events,
-                    transition_to_in_game.run_if(in_state(GameState::GameOver)),
-                ),
-            );
+            .add_systems(Update, game_state_input_events);
     }
 }
 
@@ -35,8 +34,4 @@ fn game_state_input_events(
             _ => (),
         }
     }
-}
-
-fn transition_to_in_game(mut next_state: ResMut<NextState<GameState>>) {
-    next_state.set(GameState::InGame);
 }

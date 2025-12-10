@@ -1,13 +1,11 @@
 use bevy::prelude::*;
 
-use crate::core::state::GameState;
-
 #[derive(Debug, Hash, PartialEq, Eq, Clone, SystemSet)]
 pub enum InGameSet {
-    DespawnEntities,
     UserInput,
-    EntityUpdates,
     CollisionDetection,
+    EntityUpdates,
+    DespawnEntities, // Despawn runs LAST so scoring can check dying entities
 }
 
 pub struct SchedulePlugin;
@@ -17,19 +15,19 @@ impl Plugin for SchedulePlugin {
         app.configure_sets(
             Update,
             (
-                InGameSet::DespawnEntities,
                 InGameSet::UserInput,
-                InGameSet::EntityUpdates,
                 InGameSet::CollisionDetection,
+                InGameSet::EntityUpdates,
+                InGameSet::DespawnEntities,
             )
                 .chain()
-                .run_if(in_state(GameState::InGame)),
+                .run_if(in_state(crate::core::state::GameState::InGame)),
         )
         .add_systems(
             Update,
             ApplyDeferred
-                .after(InGameSet::DespawnEntities)
-                .before(InGameSet::UserInput),
+                .after(InGameSet::EntityUpdates)
+                .before(InGameSet::DespawnEntities),
         );
     }
 }
